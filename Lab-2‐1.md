@@ -10,7 +10,7 @@ In this lab, I installed and used Cisco Packet Tracer to deploy network devices,
 - Connected devices using copper straight-through cables
 
 ### IP Configuration
-Configured IP addresses under **PC > Config > FastEthernet0**
+Configured IP addresses under PC > Config > FastEthernet0
 - **PC0:** 192.168.3.100 / 255.255.255.0
 - **PC1:** 192.168.3.200 / 255.255.255.0
 
@@ -18,7 +18,7 @@ Configured IP addresses under **PC > Config > FastEthernet0**
 
 
 ### Connectivity Testing
-- Accessed the command line via **PC > Desktop > Command Prompt**
+- Accessed the command line via PC > Desktop > Command Prompt
 - Used the command:
   ```
   ping 192.168.3.200
