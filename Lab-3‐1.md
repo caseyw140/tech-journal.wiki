@@ -23,7 +23,6 @@ arp
 
 <img width="623" height="391" alt="image" src="https://github.com/user-attachments/assets/04355ac0-d490-42d0-8b49-e8817ec0e35d" />
 
-
 Key observations:
 - **Source MAC**: My machine's MAC address
 - **Destination MAC**: `ff:ff:ff:ff:ff:ff` (broadcast — sent to all devices on the LAN)
@@ -61,53 +60,14 @@ arp (neighbor's IP)
 
 ---
 
-## Deliverable 5 – ARP Request/Reply Diagram
+## Deliverable 5 – ARP Request/Reply Diagram 
 
-> *Hand-drawn diagram of the ARP sequence between my machine and my neighbor.*
-
-**[Insert photo of diagram here]**
-
-The sequence follows this general flow:
-
-```
-My Machine                          Neighbor's Machine
-    |                                       |
-    |--- ARP Request (broadcast) ---------->|
-    |    "Who has <neighbor IP>? Tell me."  |
-    |                                       |
-    |<-- ARP Reply (unicast) ---------------|
-    |    "<neighbor IP> is at <MAC>."       |
-    |                                       |
-    |--- ICMP Ping (now using MAC) -------->|
-    |<-- ICMP Reply ------------------------|
-```
-
----
-
-## Deliverable 6 – Pinging 8.8.8.8 (Google DNS) — Thought Experiment
-
-**Question:** Can you see the MAC address of the Google DNS server in the ARP traffic?
-
-**Answer:** No — you cannot see Google's MAC address, and you won't see an ARP request for `8.8.8.8` at all.
-
-**Why?** ARP only operates within a local network (LAN/subnet). When you ping `8.8.8.8`, your system recognizes it is outside your subnet. Instead of ARP-requesting Google's MAC directly, your machine sends an ARP request for your **default gateway's** MAC address. The gateway then handles forwarding the packet out to the internet. Google's servers are completely unreachable by ARP — they exist on a different network entirely.
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/8012f68b-c2cb-4272-ae3a-1433dbc5abfe" />
 
 ---
 
 ## Reflections
 
-- ARP is essential for bridging the gap between IP addresses (Layer 3) and MAC addresses (Layer 2) within a LAN.
-- The broadcast nature of ARP requests means every device on the subnet receives them — this is worth keeping in mind for network security (ARP spoofing/poisoning exploits this).
+- ARP is essential for bridging the gap between IP addresses and MAC addresses within a LAN.
+- The broadcast of ARP requests means every device on the subnet receives them. This is worth keeping in mind for network security.
 - Flushing the ARP cache before captures is critical to observing the full ARP handshake, since a cached entry means no ARP request is needed.
-- On Linux, `sudo ip -s -s neigh flush all` is the modern replacement for the older `arp -d` command.
-- Wireshark's display filters make isolating specific protocol traffic fast and easy — `arp` alone is sufficient to filter all ARP packets.
-
----
-
-## Problems & Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| `arp -d` returned "permission denied" or didn't work | Used `netsh interface ip delete arpcache` on Windows as an alternative; on Linux, used `sudo ip -s -s neigh flush all` |
-| ARP traffic not visible in Wireshark | Confirmed the correct network interface was selected before starting the capture |
-| No ARP packets seen after pinging 8.8.8.8 | Expected — ARP for external IPs targets the gateway, not the remote host; filtered for gateway IP instead |
