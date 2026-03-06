@@ -1,5 +1,3 @@
-#Lab 3-2 – Exploring Broadcast Domains Tech Journal
-
 ## Summary
 In this lab, I used Wireshark to capture and analyze ICMP ping traffic to both a remote server (Google DNS) and a local neighbor, observing how MAC addresses change depending on whether traffic stays within the LAN or crosses to another network.
 
