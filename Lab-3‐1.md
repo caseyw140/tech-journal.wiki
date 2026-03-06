@@ -33,14 +33,11 @@ Key observations:
 
 ## Deliverable 2 – ARP Reply from the Gateway
 
-> *Screenshot showing the ARP reply packet with the gateway's MAC address.*
-
-**[Insert screenshot here]**
+<img width="625" height="400" alt="image" src="https://github.com/user-attachments/assets/bb4affb2-e886-4462-8dbd-705fb01b6d21" />
 
 Key observations:
-- The gateway responds directly (unicast) back to my machine
+- The gateway responds directly back to my machine
 - The reply contains the gateway's MAC address
-- After this exchange, the mapping is stored in my ARP cache
 
 ---
 
@@ -57,13 +54,9 @@ Key observations:
 
 ## Deliverable 4 – ARP Filter for Neighbor's Traffic
 
-> *Screenshot showing ARP traffic filtered to a specific neighbor.*
-
-**[Insert screenshot here]**
-
 Wireshark filter used:
 ```
-arp.src.proto_ipv4 == <neighbor-IP> || arp.dst.proto_ipv4 == <neighbor-IP>
+arp (neighbor's IP)
 ```
 
 ---
