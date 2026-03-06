@@ -10,8 +10,6 @@ In this lab, I used Wireshark to capture and analyze ARP (Address Resolution Pro
 | `arp -a` | Display the current ARP cache |
 | `arp -d` | Clear/flush the ARP cache (Windows) |
 | `netsh interface ip delete arpcache` | Alternative ARP cache flush (Windows, if `arp -d` fails) |
-| `sudo ip -s -s neigh flush all` | Flush ARP cache on Linux |
-| `arp -n` | View ARP cache on Linux |
 | `ping <IP>` | Send ICMP echo to trigger ARP resolution |
 
 **Wireshark display filter for ARP traffic only:**
@@ -19,18 +17,12 @@ In this lab, I used Wireshark to capture and analyze ARP (Address Resolution Pro
 arp
 ```
 
-**Wireshark display filter for ARP traffic related to a specific IP:**
-```
-arp.src.proto_ipv4 == <neighbor-IP> || arp.dst.proto_ipv4 == <neighbor-IP>
-```
-
 ---
 
-## Deliverable 1 – ARP Broadcast (Finding the Gateway's MAC)
+## Deliverable 1 – ARP Broadcast
 
-> *Screenshot showing the ARP broadcast packet with source and destination MAC addresses.*
+<img width="623" height="391" alt="image" src="https://github.com/user-attachments/assets/04355ac0-d490-42d0-8b49-e8817ec0e35d" />
 
-**[Insert screenshot here]**
 
 Key observations:
 - **Source MAC**: My machine's MAC address
