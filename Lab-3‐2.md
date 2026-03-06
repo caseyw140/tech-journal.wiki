@@ -83,6 +83,7 @@ The source and destination MAC addresses are flipped between my capture and my p
 ---
 
 ## Problems & Troubleshooting
+
 Problem:
 Couldn't see partner's traffic in Wireshark
 Solution:
