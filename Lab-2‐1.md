@@ -1,5 +1,3 @@
-# Cisco Packet Tracer Lab - Basic Network Connectivity
-
 ## Lab Summary
 In this lab, I installed and used Cisco Packet Tracer to deploy network devices, connect them with cables, configure IP addressing, and verify connectivity by pinging between two PCs.
 
