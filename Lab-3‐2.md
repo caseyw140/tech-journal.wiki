@@ -71,19 +71,19 @@ No, the MAC address visible in my Wireshark capture did not match the MAC addres
 
 ## Deliverable 5 – Why Are the MACs Different?
 
-The source and destination MAC addresses are flipped between my capture and my partner's capture, and this is completely expected. When I send a ping, I am the source and my partner is the destination, so my machine stamps its own MAC as source and my partner's MAC as destination. On my partner's machine, they see the exact same packet, but from their perspective, it arrived to them so the source is me and the destination is them.
+The source and destination MAC addresses are flipped between my capture and my partner's capture. When I send a ping, I am the source and my partner is the destination, so my machine stamps its own MAC address as the source and my partner's MAC address as the destination. On my partner's machine, they see the same packet, but from their perspective, it's flipped. It's the exact same packet, the source and destination change depending on who's viewing it.
 
 ---
 
 ## Reflections
 
-- The most important takeaway from this lab is that MAC addresses only have local significance. Once traffic leaves your LAN and crosses a router, the Layer 2 header is completely replaced. This is why you see your gateway's MAC in traffic to Google, not Google's.
+- MAC addresses only have local significance. Once traffic leaves your LAN and crosses a router, the Layer 2 header is completely replaced.
 - ARP is the glue that maps IP addresses to MAC addresses within a LAN. Without it, Layer 3 routing and Layer 2 delivery could not work together.
 
 ---
 
 ## Problems & Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| Couldn't see partner's traffic in Wireshark | Made sure to start the capture before pinging |
+Problem:
+Couldn't see partner's traffic in Wireshark
+Solution:
+Made sure to start the capture before pinging
