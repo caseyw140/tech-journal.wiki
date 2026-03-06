@@ -1,5 +1,3 @@
-# Lab 2: Observing Traffic in a Simple LAN
-
 ## Summary
 In this lab, I used Wireshark to capture and analyze network traffic on a local area network (LAN), specifically examining ICMP ping packets to understand MAC address communication between my workstation and both the default gateway and external hosts.
 
