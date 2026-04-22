@@ -1,6 +1,6 @@
 ## Summary
  
-PPC uses the private class B space of 172.16.0.0/16.  Currently all hosts are on the same network which is causing hate and discontent due to network performance impacts (hence, the sacking of Henry).  Here is some information which may help you in designing your subnet scheme.
+PPC uses the private class B space of 172.16.0.0/16. Currently all hosts are on the same network which is causing hate and discontent due to network performance impacts (hence, the sacking of Henry).
  
 ---
  
